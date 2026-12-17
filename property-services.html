@@ -36,7 +36,7 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-wei
 <style>@media (max-width: 760px){h1{font-size:46px !important;letter-spacing:-1px !important;overflow-wrap:break-word}}</style>
 </head>
 <body>
-<form data-netlify="true" hidden="" name="quote" netlify-honeypot="bot-field"><input name="bot-field"/><input name="first"/><input name="last"/><input name="phone"/><input name="email"/><input name="service"/><input name="what"/><textarea name="msg"></textarea><input name="page"/></form>
+<form data-netlify="true" enctype="multipart/form-data" hidden="" name="quote" netlify-honeypot="bot-field"><input name="bot-field"/><input name="first"/><input name="last"/><input name="phone"/><input name="email"/><input name="service"/><input name="what"/><textarea name="msg"></textarea><input name="page"/><input name="photo1" type="file"/><input name="photo2" type="file"/><input name="photo3" type="file"/><input name="photo4" type="file"/></form>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #F5F6F7; background: #111214; min-height: 100vh">
 <header style="border-bottom: 1px solid #26282C">
 <div style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
@@ -310,6 +310,7 @@ class Component extends DCLogic {
           + '<div style="margin-top: 16px"><label style="' + lab + '" for="rq-service">Service *</label><select id="rq-service" name="service" required style="' + field + '"><option value="">Choose a service…</option>' + svc.map((x) => '<option>' + x.replace(/&/g, '&amp;') + '</option>').join('') + '</select></div>'
           + '<div style="margin-top: 16px"><label style="' + lab + '" for="rq-what">Vehicle or property</label><input id="rq-what" name="what" placeholder="e.g. 2021 Ford F-150, or your home address" style="' + field + '"></div>'
           + '<div style="margin-top: 16px"><label style="' + lab + '" for="rq-msg">Comments</label><textarea id="rq-msg" name="msg" rows="4" placeholder="Anything we should know: condition, timing, questions…" style="' + field + '; resize: vertical"></textarea></div>'
+          + '<div style="margin-top: 16px"><span style="' + lab + '">Photos (optional)</span><label for="rq-photos" style="display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 14px; border: 1px dashed #3A3D42; background: #0C0D0F; color: #F5F6F7; font-size: 15px; font-weight: 700; cursor: pointer">+ Add photos</label><input id="rq-photos" type="file" accept="image/*" multiple style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden"><div data-thumbs style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px"></div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: #8A9097">Add up to 4 photos of your vehicle or property so we can give you a more accurate quote.</p></div>'
           + '<p data-err role="alert" style="display: none; margin: 14px 0 0; color: #FF6B6E; font-size: 15px"></p>'
           + '<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px">'
           + '<button type="submit" data-via="email" style="flex: 1 1 200px; min-height: 54px; background: #19B9F1; color: #111214; border: 0; font: inherit; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer">Send request</button>'
@@ -320,6 +321,31 @@ class Component extends DCLogic {
         document.body.appendChild(ov);
         const form = ov.querySelector('form');
         let via = 'email';
+        const photos = [];
+        const pin = form.querySelector('#rq-photos');
+        const thumbs = form.querySelector('[data-thumbs]');
+        const drawThumbs = () => { thumbs.innerHTML = photos.map((p, i) => '<div style="position: relative; width: 72px; height: 72px"><img src="' + p.url + '" alt="Photo ' + (i + 1) + '" style="width: 72px; height: 72px; object-fit: cover; display: block; background: #0C0D0F"><button type="button" data-rm="' + i + '" aria-label="Remove photo ' + (i + 1) + '" style="position: absolute; top: -10px; right: -10px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: #F5F6F7; color: #111214; font-size: 18px; line-height: 1; cursor: pointer">×</button></div>').join(''); };
+        const shrink = (file) => new Promise((res) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            const sc = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+            const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            c.toBlob((b) => res(b ? { blob: b, url, name: 'photo.jpg' } : { blob: file, url, name: file.name }), 'image/jpeg', 0.8);
+          };
+          img.onerror = () => res({ blob: file, url, name: file.name });
+          img.src = url;
+        });
+        pin.addEventListener('change', () => {
+          const files = Array.from(pin.files || []);
+          pin.value = '';
+          const room = 4 - photos.length;
+          const err = form.querySelector('[data-err]');
+          if (files.length > room) { err.textContent = 'You can add up to 4 photos.'; err.style.display = 'block'; } else { err.style.display = 'none'; }
+          Promise.all(files.slice(0, Math.max(0, room)).map(shrink)).then((list) => { list.forEach((p) => photos.push(p)); drawThumbs(); });
+        });
+        thumbs.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-rm]'); if (!b) return; const p = photos.splice(+b.getAttribute('data-rm'), 1)[0]; if (p) URL.revokeObjectURL(p.url); drawThumbs(); });
         ov.querySelectorAll('[data-via]').forEach((b) => b.addEventListener('click', () => { via = b.getAttribute('data-via'); }));
         ov.addEventListener('click', (e) => { if (e.target === ov || (e.target.closest && e.target.closest('[data-close]'))) this._quoteClose(); });
         form.addEventListener('submit', (e) => {
@@ -331,18 +357,22 @@ class Component extends DCLogic {
           if (!v('phone')) missing.push('phone');
           if (!v('service')) missing.push('service');
           if (missing.length) { err.textContent = 'Please add your ' + missing.join(', ') + '.'; err.style.display = 'block'; return; }
+          if (photos.reduce((t, p) => t + p.blob.size, 0) > 7500000) { err.textContent = 'Those photos are too large to send together. Please remove one or two.'; err.style.display = 'block'; return; }
           err.style.display = 'none';
           const name = (v('first') + ' ' + v('last')).trim();
           const lines = ['Quote request: ' + v('service'), '', 'Name: ' + name, 'Phone: ' + v('phone')];
           if (v('email')) lines.push('Email: ' + v('email'));
           if (v('what')) lines.push('Vehicle / property: ' + v('what'));
           if (v('msg')) lines.push('', v('msg'));
+          if (photos.length) lines.push('', 'I have ' + photos.length + (photos.length > 1 ? ' photos' : ' photo') + ' to send and will attach ' + (photos.length > 1 ? 'them' : 'it') + ' here.');
           const body = lines.join('\n');
           if (via === 'text') { window.location.href = 'sms:+18605755874?&body=' + encodeURIComponent(body); return; }
           const mail = 'mailto:Radiantappearances@gmail.com?subject=' + encodeURIComponent('Quote request: ' + v('service') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
           const btn = form.querySelector('[data-via="email"]'); btn.disabled = true; btn.textContent = 'Sending…';
-          const data = new URLSearchParams({ 'form-name': 'quote', first: v('first'), last: v('last'), phone: v('phone'), email: v('email'), service: v('service'), what: v('what'), msg: v('msg'), page: document.title });
-          fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() })
+          const data = new FormData();
+          [['form-name', 'quote'], ['first', v('first')], ['last', v('last')], ['phone', v('phone')], ['email', v('email')], ['service', v('service')], ['what', v('what')], ['msg', v('msg')], ['page', document.title]].forEach((kv) => data.append(kv[0], kv[1]));
+          photos.forEach((p, i) => data.append('photo' + (i + 1), p.blob, 'photo-' + (i + 1) + '-' + p.name));
+          fetch('/', { method: 'POST', body: data })
             .then((r) => { if (!r.ok) throw new Error('fail'); form.innerHTML = '<button type="button" data-close aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: transparent; border: 0; color: #F5F6F7; font-size: 28px; cursor: pointer">×</button><div style="font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #19B9F1">Request received</div><h2 style="margin: 8px 0 12px; font-size: 36px; line-height: 1.05">Thank you, ' + v('first').replace(/[<>&"]/g, '') + '!</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CDD2">We’ve got your request and will reach out soon. Need us sooner? Call <a href="tel:+18605755874" style="color: #19B9F1; font-weight: 700; text-decoration: none">860 575 5874</a>.</p>'; })
             .catch(() => { btn.disabled = false; btn.textContent = 'Send request'; window.location.href = mail; });
         });
