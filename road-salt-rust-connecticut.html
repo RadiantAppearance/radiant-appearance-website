@@ -268,5 +268,6 @@ class Component extends DCLogic {
 }
 document.addEventListener("DOMContentLoaded", function(){ window.__page = new Component(); window.__page.componentDidMount(); });
 </script>
+<script>(function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem("ra_notrack","1");if(/[?&]notrack=0/.test(q))localStorage.removeItem("ra_notrack");if(localStorage.getItem("ra_notrack")||sessionStorage.getItem("ra_seen"))return;sessionStorage.setItem("ra_seen","1");navigator.sendBeacon("/api/visit",JSON.stringify({page:location.pathname,ref:document.referrer}));}catch(e){}})();</script>
 </body>
 </html>

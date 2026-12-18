@@ -61,7 +61,7 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-wei
 <h2 style="margin: 40px 0 12px; font-size: 28px; color: #F5F6F7">How we use it</h2>
 <p>We use your information only to respond to your request, prepare quotes, schedule and provide services, and contact you about your appointment. We do not sell or rent your personal information.</p>
 <h2 style="margin: 40px 0 12px; font-size: 28px; color: #F5F6F7">Services we use</h2>
-<p>Our website is hosted by Netlify, which also receives and stores quote requests sent through our form. Gift card purchases are handled by Square on Square’s own secure checkout, under Square’s privacy policy. Our site links to our Facebook and Instagram pages and to other websites, which have their own privacy policies. Like most websites, our hosting provider may keep basic technical logs, such as IP addresses and browser types, to keep the site secure and working.</p>
+<p>Our website is hosted by Netlify, which also receives and stores quote requests sent through our form. Gift card purchases are handled by Square on Square’s own secure checkout, under Square’s privacy policy. Our site links to our Facebook and Instagram pages and to other websites, which have their own privacy policies. Like most websites, our hosting provider may keep basic technical logs, such as IP addresses and browser types, to keep the site secure and working. When you visit, our site also sends us a short notice with the page you opened, the type of device and your approximate city, which our hosting provider estimates from your IP address. We don’t store your IP address or use this to identify you.</p>
 <h2 style="margin: 40px 0 12px; font-size: 28px; color: #F5F6F7">Your choices</h2>
 <p>You can ask us to update or delete the information you’ve sent us at any time by calling 860 575 5874 or emailing us at the address listed in our website footer.</p>
 <h2 style="margin: 40px 0 12px; font-size: 28px; color: #F5F6F7">Contact</h2>
@@ -266,5 +266,6 @@ class Component extends DCLogic {
 }
 document.addEventListener("DOMContentLoaded", function(){ window.__page = new Component(); window.__page.componentDidMount(); });
 </script>
+<script>(function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem("ra_notrack","1");if(/[?&]notrack=0/.test(q))localStorage.removeItem("ra_notrack");if(localStorage.getItem("ra_notrack")||sessionStorage.getItem("ra_seen"))return;sessionStorage.setItem("ra_seen","1");navigator.sendBeacon("/api/visit",JSON.stringify({page:location.pathname,ref:document.referrer}));}catch(e){}})();</script>
 </body>
 </html>

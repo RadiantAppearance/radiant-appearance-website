@@ -573,5 +573,6 @@ document.addEventListener("DOMContentLoaded", function(){ window.__page = new Co
 })();
 </script>
 <style>.bottle-card{transition:background .15s}.bottle-card:hover,.bottle-card:focus-visible{background:#1F2124 !important;outline:none}</style>
+<script>(function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem("ra_notrack","1");if(/[?&]notrack=0/.test(q))localStorage.removeItem("ra_notrack");if(localStorage.getItem("ra_notrack")||sessionStorage.getItem("ra_seen"))return;sessionStorage.setItem("ra_seen","1");navigator.sendBeacon("/api/visit",JSON.stringify({page:location.pathname,ref:document.referrer}));}catch(e){}})();</script>
 </body>
 </html>
