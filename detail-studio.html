@@ -38,16 +38,38 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-wei
 <style>html{scroll-behavior:smooth}img{max-width:100%}</style>
 <style>@media (max-width: 760px){.ds-hero-photo{height:auto !important}}</style>
 <style>@media (max-width: 760px){h1{font-size:46px !important;letter-spacing:-1px !important;overflow-wrap:break-word}}</style>
+<style>
+/* Floating top bar */
+[data-topbar]{position:sticky;top:0;z-index:60;background:#111214}
+[data-topbar]>div{padding-top:12px !important;padding-bottom:12px !important}
+[data-topbar]>div>a:first-child img{height:56px !important}
+[data-topbar]>div{max-width:1400px !important}
+[data-topbar] nav{gap:8px 18px !important;font-size:12.5px !important;letter-spacing:.6px !important}
+[data-topbar] nav a{white-space:nowrap}
+html{scroll-padding-top:calc(var(--topbar,82px) + 12px)}
+.ra-tabbar{top:var(--topbar,82px) !important}
+section>div[style*="width: 100%"]{box-sizing:border-box}
+@media (max-width:1099px){
+[data-topbar]>div{padding:10px 16px 0 !important;gap:0 12px !important}
+[data-topbar]>div>a:first-child img{height:44px !important}
+[data-topbar]>div>a[href^="tel:"]{min-height:40px !important;padding:0 14px !important;font-size:13px !important}
+[data-topbar] nav{order:3;flex:0 0 100%;flex-wrap:nowrap !important;gap:22px !important;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+[data-topbar] nav::-webkit-scrollbar{display:none}
+[data-topbar] nav a{flex:none;padding:13px 0}
+[data-topbar] nav a:last-child{padding-right:44px}
+}
+</style>
 </head>
 <body>
 <form data-netlify="true" enctype="multipart/form-data" hidden="" name="quote" netlify-honeypot="bot-field"><input name="bot-field"/><input name="first"/><input name="last"/><input name="phone"/><input name="email"/><input name="service"/><input name="what"/><textarea name="msg"></textarea><input name="page"/><input name="photo1" type="file"/><input name="photo2" type="file"/><input name="photo3" type="file"/><input name="photo4" type="file"/></form>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #F5F6F7; background: #111214; min-height: 100vh">
-<header style="border-bottom: 1px solid #26282C">
+<header data-topbar style="border-bottom: 1px solid #26282C">
 <div style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="index.html" style="text-decoration: none; display: flex; align-items: center; line-height: 1"><img alt="Radiant Appearance Detailing" src="images/logo-detailing.webp" style="height: 72px; width: auto; display: block"/></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 32px; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase">
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 14px 20px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase">
 <a href="detail-studio.html" style="text-decoration: none; color: #19B9F1">Detail Studio</a>
 <a href="property-services.html" style="text-decoration: none">Property Services</a>
+<a href="/home-office-window-tinting" style="text-decoration: none">Home &amp; Office Tint</a>
 <a href="index.html" style="text-decoration: none">Home</a>
 <a href="results.html" style="text-decoration: none">Results</a>
 <a href="#gift" style="text-decoration: none">Gift Cards</a>
@@ -56,6 +78,7 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-wei
 <a aria-label="Call 860 575 5874" href="tel:+18605755874" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border: 1px solid #19B9F1; color: #19B9F1; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-decoration: none"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" style="flex: none" viewbox="0 0 24 24" width="16"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg>860 575 5874</a>
 </div>
 </header>
+<script>(function(){var h=document.querySelector('[data-topbar]');if(!h)return;function s(){document.documentElement.style.setProperty('--topbar',h.offsetHeight+'px')}s();window.addEventListener('resize',s);window.addEventListener('load',s);var n=h.querySelector('nav'),c=n&&n.querySelector('a[style*="#19B9F1"]');if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-n.offsetLeft-16})();</script>
 <section style="position: relative">
 <img class="ds-hero-photo" alt="Black Corvette C8 Stingray convertible with red calipers, freshly detailed outside the Radiant Appearance detail studio in Clinton, CT" src="images/corvette-black-hero.webp" width="1800" height="1071" fetchpriority="high" style="width: 100%; height: 620px; object-fit: cover; object-position: center 72%; display: block"/>
 <div style="width: 100%; padding: 64px 32px 72px; background: #111214">
@@ -163,6 +186,7 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-wei
 </div>
 <p style="margin: 24px 0 0; font-size: 15px; line-height: 1.6; color: #8A9097">Connecticut limits how dark tint can be on some windows. We’ll help you choose a shade that looks great and stays legal, and even our lightest films still block 99% of UV rays.</p>
 </div>
+<div data-panel="tint" style="margin-top: -40px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding: 20px 28px; border: 1px solid #33363B"><span style="font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #19B9F1">Home &amp; office</span><span style="font-size: 16px; color: #E4E7EB">We tint home, office and storefront windows too. <a href="/home-office-window-tinting" style="color: #19B9F1; text-decoration: none; font-weight: 700">See home &amp; office tinting →</a></span></div>
 <article data-panel="ceramic" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <img loading="lazy" decoding="async" alt="Orange Toyota 4Runner TRD Pro with a ceramic coating in the Radiant Appearance detail studio" src="images/cc-4runner.webp" style="flex: 0 1 480px; width: 480px; min-width: 0; max-width: 100%; height: auto; object-fit: contain; display: block"/>
 <div style="flex: 1 1 440px; min-width: 0">
@@ -366,7 +390,7 @@ h1,h2,h3{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-wei
 <span style="display: flex; gap: 20px"><a href="https://www.facebook.com/radiantappearances" style="color: #B4B9BF">Facebook</a><a href="https://www.instagram.com/radiant_appearance/" style="color: #B4B9BF">Instagram</a></span>
 <a href="property-services.html" style="color: #FF4A3D">Need your home or business washed? Visit Property Services →</a>
 </div>
-<nav aria-label="Services and guides" style="max-width: 1280px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid #26282C; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px"><a href="/auto-detailing" style="color: #B4B9BF; text-decoration: none">Auto Detailing</a><a href="/ceramic-coating" style="color: #B4B9BF; text-decoration: none">Ceramic Coating</a><a href="/window-tinting" style="color: #B4B9BF; text-decoration: none">Window Tinting</a><a href="/fluid-film" style="color: #B4B9BF; text-decoration: none">Fluid Film Undercoating</a><a href="/power-washing" style="color: #B4B9BF; text-decoration: none">Power Washing</a><a href="/roof-cleaning" style="color: #B4B9BF; text-decoration: none">Roof Cleaning</a><a href="/cedar-shake-cleaning" style="color: #B4B9BF; text-decoration: none">Cedar Shake Cleaning</a><a href="/holiday-lighting" style="color: #B4B9BF; text-decoration: none">Holiday Lighting</a><a href="/results" style="color: #B4B9BF; text-decoration: none">Before &amp; After Results</a><a href="/car-care-guide" style="color: #B4B9BF; text-decoration: none">Car Care Guide</a><a href="/road-salt-rust-connecticut" style="color: #B4B9BF; text-decoration: none">Road Salt &amp; Rust</a><a href="/black-streaks-on-roof" style="color: #B4B9BF; text-decoration: none">Black Streaks on Roofs</a><a href="/while-you-wait" style="color: #B4B9BF; text-decoration: none">Things to Do Nearby</a><a href="/privacy" style="color: #B4B9BF; text-decoration: none">Privacy Policy</a><a href="/terms" style="color: #B4B9BF; text-decoration: none">Terms &amp; Conditions</a></nav></footer>
+<nav aria-label="Services and guides" style="max-width: 1280px; margin: 24px auto 0; padding-top: 20px; border-top: 1px solid #26282C; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 13px"><a href="/auto-detailing" style="color: #B4B9BF; text-decoration: none">Auto Detailing</a><a href="/ceramic-coating" style="color: #B4B9BF; text-decoration: none">Ceramic Coating</a><a href="/window-tinting" style="color: #B4B9BF; text-decoration: none">Window Tinting</a><a href="/home-office-window-tinting" style="color: #B4B9BF; text-decoration: none">Home &amp; Office Window Tinting</a><a href="/fluid-film" style="color: #B4B9BF; text-decoration: none">Fluid Film Undercoating</a><a href="/power-washing" style="color: #B4B9BF; text-decoration: none">Power Washing</a><a href="/roof-cleaning" style="color: #B4B9BF; text-decoration: none">Roof Cleaning</a><a href="/cedar-shake-cleaning" style="color: #B4B9BF; text-decoration: none">Cedar Shake Cleaning</a><a href="/holiday-lighting" style="color: #B4B9BF; text-decoration: none">Holiday Lighting</a><a href="/results" style="color: #B4B9BF; text-decoration: none">Before &amp; After Results</a><a href="/car-care-guide" style="color: #B4B9BF; text-decoration: none">Car Care Guide</a><a href="/road-salt-rust-connecticut" style="color: #B4B9BF; text-decoration: none">Road Salt &amp; Rust</a><a href="/black-streaks-on-roof" style="color: #B4B9BF; text-decoration: none">Black Streaks on Roofs</a><a href="/while-you-wait" style="color: #B4B9BF; text-decoration: none">Things to Do Nearby</a><a href="/privacy" style="color: #B4B9BF; text-decoration: none">Privacy Policy</a><a href="/terms" style="color: #B4B9BF; text-decoration: none">Terms &amp; Conditions</a></nav></footer>
 </div>
 <script>
 class DCLogic { constructor(){ this.props = {}; } }
@@ -386,7 +410,7 @@ class Component extends DCLogic {
         b.style.color = on ? '#111214' : '#F5F6F7';
         b.style.borderColor = on ? '#19B9F1' : '#3A3D42';
       });
-      if (scroll && this._bar) { const prev = this._bar.previousElementSibling; const top = prev ? prev.getBoundingClientRect().bottom + (window.scrollY || window.pageYOffset || 0) : 0; if (window.scrollY > top) { try { window.scrollTo({ top: top, behavior: 'auto' }); } catch (e) { window.scrollTo(0, top); } } }
+      if (scroll && this._bar) { const prev = this._bar.previousElementSibling; const top = prev ? prev.getBoundingClientRect().bottom + (window.scrollY || window.pageYOffset || 0) - (document.querySelector('[data-topbar]') || {offsetHeight: 0}).offsetHeight : 0; if (window.scrollY > top) { try { window.scrollTo({ top: top, behavior: 'auto' }); } catch (e) { window.scrollTo(0, top); } } }
     };
     this._bar = document.querySelector('[data-tabbar]');
     this._tabs.forEach((b) => b.addEventListener('click', () => this._show(b.getAttribute('data-tab'), true)));
@@ -435,7 +459,7 @@ class Component extends DCLogic {
     this._quoteOpen = () => {
       let ov = document.getElementById('ra-quote');
       if (!ov) {
-        const svc = ['Interior & exterior detailing','Window tinting','Ceramic coating (Modesta)','Paint correction','Fluid Film undercoating','Winter package','Power washing','Roof cleaning','Cedar shake cleaning','Holiday lighting','Gift cards','Other'];
+        const svc = ['Interior & exterior detailing','Window tinting (vehicle)','Window tinting (home or office)','Ceramic coating (Modesta)','Paint correction','Fluid Film undercoating','Winter package','Power washing','Roof cleaning','Cedar shake cleaning','Holiday lighting','Gift cards','Other'];
         const field = 'width: 100%; box-sizing: border-box; min-height: 48px; padding: 12px 14px; background: #0C0D0F; border: 1px solid #3A3D42; color: #F5F6F7; font: inherit; font-size: 16px; border-radius: 0';
         const lab = 'display: block; margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #B4B9BF';
         ov = document.createElement('div');
