@@ -70,6 +70,7 @@ section>div[style*="width: 100%"]{box-sizing:border-box}
 }
 </style>
 <link rel="stylesheet" href="section-colors.css"/>
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 <form data-netlify="true" enctype="multipart/form-data" hidden="" name="quote" netlify-honeypot="bot-field"><input name="bot-field"/><input name="first"/><input name="last"/><input name="phone"/><input name="email"/><input name="service"/><input name="what"/><textarea name="msg"></textarea><input name="page"/><input name="photo1" type="file"/><input name="photo2" type="file"/><input name="photo3" type="file"/><input name="photo4" type="file"/></form>
@@ -79,7 +80,7 @@ section>div[style*="width: 100%"]{box-sizing:border-box}
 <a href="index.html" style="text-decoration: none; display: flex; align-items: center; line-height: 1"><img alt="Radiant Appearance Power Washing" src="images/logo-powerwashing.webp" style="height: 72px; width: auto; display: block"/></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 14px 20px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase">
 <a href="detail-studio.html" style="text-decoration: none">Detail Studio</a>
-<a href="property-services.html" style="text-decoration: none">Power Washing</a>
+<a href="/power-washing" style="text-decoration: none">Power Washing</a>
 <a href="/home-office-window-tinting" style="text-decoration: none">Home &amp; Office Tint</a>
 <a href="index.html" style="text-decoration: none">Home</a>
 <a href="results.html" aria-current="page" style="text-decoration: none; color: #19B9F1">Results</a>
@@ -304,14 +305,14 @@ class Component extends DCLogic {
           if (v('msg')) lines.push('', v('msg'));
           if (photos.length) lines.push('', 'I have ' + photos.length + (photos.length > 1 ? ' photos' : ' photo') + ' to send and will attach ' + (photos.length > 1 ? 'them' : 'it') + ' here.');
           const body = lines.join('\n');
-          if (via === 'text') { window.location.href = 'sms:+18605755874?&body=' + encodeURIComponent(body); return; }
+          if (via === 'text') { if (window.raTrack) window.raTrack('text_quote_click', { service: v('service'), page: location.pathname }); window.location.href = 'sms:+18605755874?&body=' + encodeURIComponent(body); return; }
           const mail = 'mailto:Radiantappearances@gmail.com?subject=' + encodeURIComponent('Quote request: ' + v('service') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
           const btn = form.querySelector('[data-via="email"]'); btn.disabled = true; btn.textContent = 'Sending…';
           const data = new FormData();
           [['form-name', 'quote'], ['first', v('first')], ['last', v('last')], ['phone', v('phone')], ['email', v('email')], ['service', v('service')], ['what', v('what')], ['msg', v('msg')], ['page', document.title]].forEach((kv) => data.append(kv[0], kv[1]));
           photos.forEach((p, i) => data.append('photo' + (i + 1), p.blob, 'photo-' + (i + 1) + '-' + p.name));
           fetch('/', { method: 'POST', body: data })
-            .then((r) => { if (!r.ok) throw new Error('fail'); form.innerHTML = '<button type="button" data-close aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: transparent; border: 0; color: #F5F6F7; font-size: 28px; cursor: pointer">×</button><div style="font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #19B9F1">Request received</div><h2 style="margin: 8px 0 12px; font-size: 36px; line-height: 1.05">Thank you, ' + v('first').replace(/[<>&"]/g, '') + '!</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CDD2">We’ve got your request and will reach out soon. Need us sooner? Call <a href="tel:+18605755874" style="color: #19B9F1; font-weight: 700; text-decoration: none">860 575 5874</a>.</p>'; })
+            .then((r) => { if (!r.ok) throw new Error('fail'); if (window.raTrack) window.raTrack('generate_lead', { service: v('service'), page: location.pathname }); form.innerHTML = '<button type="button" data-close aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; background: transparent; border: 0; color: #F5F6F7; font-size: 28px; cursor: pointer">×</button><div style="font-size: 13px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #19B9F1">Request received</div><h2 style="margin: 8px 0 12px; font-size: 36px; line-height: 1.05">Thank you, ' + v('first').replace(/[<>&"]/g, '') + '!</h2><p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CDD2">We’ve got your request and will reach out soon. Need us sooner? Call <a href="tel:+18605755874" style="color: #19B9F1; font-weight: 700; text-decoration: none">860 575 5874</a>.</p>'; })
             .catch(() => { btn.disabled = false; btn.textContent = 'Send request'; window.location.href = mail; });
         });
       }
